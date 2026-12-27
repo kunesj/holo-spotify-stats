@@ -2,7 +2,7 @@
 
 Tool for collecting Hololive stats from Spotify and displaying them in a simple graph.
 
-Website: https://holo-spotify-stats.jirikunes.eu/
+Website: https://kunesj.github.io/holo-spotify-stats/
 
 
 ## Script Setup
