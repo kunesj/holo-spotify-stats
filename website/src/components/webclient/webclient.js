@@ -7,6 +7,7 @@ import { ArtistDetailView } from '../artist_detail/artist_detail';
 
 import './webclient.xml?owl';
 import { loadArtistData } from '~/artist';
+import config from '../../../config.json';
 
 /**
  * Main WebClient component that acts as the root of the application.
@@ -114,6 +115,14 @@ export class WebClient extends owl.Component {
     }
 
     // --- Computed ---
+
+    /**
+     * Get the configured warning message to display at the top of the page.
+     * @returns {string}
+     */
+    get warning() {
+        return config.warning || '';
+    }
 
     /**
      * Get the current chart data type from the active page state.

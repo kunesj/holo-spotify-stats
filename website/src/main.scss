@@ -30,6 +30,18 @@ body {
     color: var(--color-text);
 }
 
+// --- Warning banner ---
+
+.warning-banner {
+    background: #fff3cd;
+    color: #664d03;
+    border-bottom: 1px solid #ffe69c;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
 // --- Sticky nav ---
 
 .sticky-nav {

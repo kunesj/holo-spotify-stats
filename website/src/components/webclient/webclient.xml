@@ -2,6 +2,9 @@
 <templates xml:space="preserve">
 
     <t t-name="web.WebClient">
+        <div t-if="warning" class="warning-banner" role="alert">
+            <t t-esc="warning"/>
+        </div>
         <nav class="sticky-nav">
             <div class="d-flex align-items-center justify-content-between px-3">
                 <div class="d-flex align-items-center flex-nowrap">

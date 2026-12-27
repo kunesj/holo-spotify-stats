@@ -40,6 +40,12 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 ```
 
+### Website config
+
+Website options are configured in `website/config.json`:
+
+- `warning` — optional text shown as a warning banner at the top of the page (e.g. for announcing a URL change). Set to `null`/empty to hide it.
+
 ### Build assets
 
 ```bash

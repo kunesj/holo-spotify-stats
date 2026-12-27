@@ -1,6 +1,6 @@
 # Project specific
-config.json
-holo-spotify-stats.log
+/config.json
+/holo-spotify-stats.log
 
 # IDE
 .idea/
