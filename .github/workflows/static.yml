@@ -1,0 +1,78 @@
+name: Vite Github Pages Deploy
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["master", "main"]
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Build job
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: website/package-lock.json
+
+      - name: Update npm
+        run: npm install -g npm@11.12.1
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install
+        env:
+          NODE_ENV: 'dev'
+        working-directory: ./website
+        run: |
+              echo "Installing via npm";
+              npm ci;
+        shell: bash
+
+      - name: Build
+        env:
+          NODE_ENV: 'production'
+        working-directory: ./website
+        run: |
+              echo "Building via npm";
+              npm run build -- --base="${{ steps.pages.outputs.base_path }}/"
+        shell: bash
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './website/dist'
+          name: 'github-pages'
+
+  # Deploy job
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: 'github-pages'
+        id: deployment
